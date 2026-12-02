@@ -533,8 +533,8 @@ namespace ITCLib
 
             // replace all "<br>" tags with newline characters
             sb.Replace("<br>", "\r\n");
-
-            return sb.ToString().Trim(new char[] { '\r', '\n' });
+            string plain = Utilities.RemoveTags(sb.ToString());
+            return plain.Trim(new char[] { '\r', '\n' });
         }
 
         public string GetEnglishRoutingTranslation(string lang, RoutingStyle routingStyle = RoutingStyle.Normal)
@@ -1338,9 +1338,9 @@ namespace ITCLib
             return false;
         }
 
-        public string CondensedPlainWording => $"{PreAW.WordingText}\r\n" +
+        public string CondensedPlainWording => Utilities.RemoveTags($"{PreAW.WordingText}\r\n" +
             $"{LitQW.WordingText}\r\n" +
-            $"{RespOptionsS.RespList}"
+            $"{RespOptionsS.RespList}")
             .Replace("<br>", "\r\n").Replace("&nbsp;", " ");
 
         public string CondensedHtmlWording => $"{PreAW.WordingText}<br>" +
